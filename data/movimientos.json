@@ -1,0 +1,7 @@
+{
+  "movimientos": [
+    { "persona": "Usuario1", "ojos": 5, "cejas": 2, "boca": 3 },
+    { "persona": "Usuario2", "ojos": 7, "cejas": 4, "boca": 6 }
+  ]
+}
+

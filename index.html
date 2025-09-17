@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detección Facial Modern</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.png"> <!-- MediaPipe FaceMesh -->
+<!-- MediaPipe FaceMesh -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+</head>
+
+<body class="bg-dark text-light d-flex flex-column min-vh-100"> <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container-fluid"> <a class="navbar-brand d-flex align-items-center" href="#"> <img
+          src="assets/favicon.png" alt="logo" width="40" class="me-2"> FaceTracker </a> </div>
+  </nav> <!-- Contenido principal -->
+  <main class="container-fluid flex-grow-1 d-flex align-items-center justify-content-center py-4">
+    <div class="row w-100 g-4"> <!-- Cámara -->
+      <div class="col-lg-8 col-md-12 d-flex align-items-center justify-content-center">
+        <div class="camera-container shadow-lg"> <canvas id="canvasOutput" class="rounded"></canvas>
+          <div class="overlay"></div>
+        </div>
+      </div> <!-- Contadores -->
+      <div class="col-lg-4 col-md-12 d-flex flex-column justify-content-center align-items-center">
+        <h2 class="mb-4 thin-text">Resultados</h2>
+        <div class="card mb-3 shadow contador-card">
+          <div class="card-body text-center d-flex align-items-center justify-content-center"> <img src="assets/eye.png"
+              class="icon me-2" alt="Ojos"> <span class="label">Parpadeos:</span> <span id="eyeCount"
+              class="counter ms-2">0</span> </div>
+        </div>
+        <div class="card mb-3 shadow contador-card">
+          <div class="card-body text-center d-flex align-items-center justify-content-center"> <img
+              src="assets/ceja.png" class="icon me-2" alt="Cejas"> <span class="label">Cejas:</span> <span
+              id="eyebrowCount" class="counter ms-2">0</span> </div>
+        </div>
+        <div class="card mb-3 shadow contador-card">
+          <div class="card-body text-center d-flex align-items-center justify-content-center"> <img
+              src="assets/labios.png" class="icon me-2" alt="Boca"> <span class="label">Sonrisas:</span> <span
+              id="mouthCount" class="counter ms-2">0</span> </div>
+        </div>
+      </div>
+    </div>
+  </main> <!-- Footer -->
+  <footer class="text-center py-3 bg-dark footer-text mt-auto">
+    <p>Desarrollado por Johanna 💻 | 2025</p>
+  </footer> <!-- Librería OpenCV -->
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script> <!-- Scripts propios -->
+  <script src="js/fetchData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
